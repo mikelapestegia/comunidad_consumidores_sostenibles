@@ -38,9 +38,12 @@ const NAV = [['/', 'Inicio'], ['/ofertas', 'Ofertas'], ['/actividades', 'Activid
 export function layout({ title, main, active = '', socio = null, bare = false, description = '' }) {
   const t = title ? `${title} · Pasaporte sostenible` : 'Pasaporte sostenible de los mercados';
   return '<!doctype html>' + toText(html`<html lang="es"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${t}</title><meta name="description" content="${description || 'Carnet digital de la comunidad de consumidores sostenibles de los mercados municipales de Navarra.'}">
 <meta name="theme-color" content="#14302B"><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Pasaporte"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/styles.css"></head><body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <div class="aviso-prototipo" role="note"><strong>Prototipo:</strong> datos ficticios. El envío de correos y los canjes son simulaciones de demostración.</div>
