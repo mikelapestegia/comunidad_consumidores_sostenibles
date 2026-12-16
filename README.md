@@ -25,6 +25,13 @@ No incluye (fases 3 y 4): puntos, pagos, Wallet, notificaciones, inscripción a 
 - `src/routes/`: páginas públicas, socio, puesto y gestión. `src/html.js`: plantillas con escape automático.
 - `public/`: CSS, manifest PWA, service worker (solo cachea recursos estáticos, nunca páginas con datos).
 
+## App móvil (PWA)
+La web es una Progressive Web App: se instala como app en el móvil sin tiendas de aplicaciones.
+- **Android/Chrome y escritorio:** botón «Instalar app» (aparece en la cabecera cuando el navegador lo permite) o menú ⋮ ▸ *Instalar aplicación*.
+- **iOS/Safari:** Compartir ▸ *Añadir a pantalla de inicio* (la app muestra una guía la primera vez).
+- Al abrirse arranca directamente en `/carnet`, a pantalla completa (`standalone`), con accesos directos al carnet, ofertas y actividades desde el icono.
+- Iconos generados en `public/` (`pwa-192.png`, `pwa-512.png`, `maskable-512.png`, `apple-touch-icon.png`); el service worker los cachea junto a CSS/JS. Los datos personales nunca se cachean: la app necesita conexión salvo la parte visual.
+
 ## Producción (piloto real)
 Variables obligatorias: `NODE_ENV=production`, `SECRET` (cadena larga aleatoria), `ADMIN_PASSWORD`; además `BASE_URL`, `PORT`, `DB_PATH`. Servir siempre tras HTTPS (las cookies pasan a `Secure`).
 
